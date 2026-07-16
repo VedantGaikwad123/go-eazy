@@ -7,6 +7,8 @@ import { AuthGateModal } from '../auth/AuthGateModal'
 import { Toaster } from 'react-hot-toast'
 import { motion, AnimatePresence } from 'framer-motion'
 
+const MotionMain = motion.main
+
 export const Layout = ({ children }) => {
   const location = useLocation()
   
@@ -25,7 +27,7 @@ export const Layout = ({ children }) => {
       
       {location.pathname !== '/systemadmin' && <Navbar />}
       <AnimatePresence mode="wait">
-        <motion.main
+        <MotionMain
           key={location.pathname}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -34,7 +36,7 @@ export const Layout = ({ children }) => {
           className={location.pathname === '/systemadmin' ? "" : "min-h-screen"}
         >
           {children}
-        </motion.main>
+        </MotionMain>
       </AnimatePresence>
       {location.pathname === '/search' && <Footer />}
       <AuthModal />
